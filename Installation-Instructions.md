@@ -13,7 +13,7 @@ Clone the repository.
 
     $ git clone https://github.com/FreeUKGen/MyopicVicar.git
 
-Add a .rvmrc
+cd into the app and add a .rvmrc
 
     $ cd MyopicVicar
     $ echo "rvm use 1.9.3@mv" > .rvmrc
