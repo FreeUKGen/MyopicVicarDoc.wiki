@@ -1,6 +1,6 @@
 Install RVM, follow the instructions here: https://rvm.io/
 
-Install Ruby 1.9.3
+Once you have RVM installed, install Ruby 1.9.3
 
     $ rvm install 1.9.3
 
