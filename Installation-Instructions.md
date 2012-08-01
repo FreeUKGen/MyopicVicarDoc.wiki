@@ -2,49 +2,49 @@ Install RVM, follow the instructions here: https://rvm.io/
 
 Install Ruby 1.9.3
 
-    rvm install 1.9.3
+    $ rvm install 1.9.3
 
 Create a new gemset for the application.
 
-    rvm 1.9.3
-    rvm gemset create mv
+    $ rvm 1.9.3
+    $ rvm gemset create mv
 
 Clone the repository.
 
-    git clone https://github.com/FreeUKGen/MyopicVicar.git
+    $ git clone https://github.com/FreeUKGen/MyopicVicar.git
 
 Add a .rvmrc
 
-    cd MyopicVicar
-    echo "rvm use 1.9.3@mv" > .rvmrc
-    cd .
+    $ cd MyopicVicar
+    $ echo "rvm use 1.9.3@mv" > .rvmrc
+    $ cd .
     Using /home/diego/.rvm/gems/ruby-1.9.3-p194 with gemset mv
 
 Install the application dependencies
 
-    bundle install
+    $ bundle install
 
 Ensure that mongod is running, if not, create a "data" directory outside of the MyopicVicar git repo, cd into it and start mongod with:
 
-    mongod --dbpath .
+    $ mongod --dbpath .
 
 Run the migrations:
 
-    rake db:migrate
+    $ bundle exec rake db:migrate
 
 Start the app with:
 
-    rails server
+    $ rails server
 
 ### Create admin user for MyopicVicar
 
 cd into MyopicVicar git repo
 
-    cd MyopicVicar/
+    $ cd MyopicVicar/
 
 Run the rails console
 
-    rails c
+    $ rails c
 
 Create the admin user:
 
