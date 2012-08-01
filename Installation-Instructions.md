@@ -35,8 +35,14 @@ Start the app with:
 
     rails server
 
-Create admin user for MV:
+### Create admin user for MyopicVicar
 
-1. cd into MyopicVicar git repo
-2. rails c
+cd into MyopicVicar git repo
+
+    cd MyopicVicar/
+
+Run the rails console
+
+    rails c
+
 3. AdminUser.create(:email => "admin@example.com", :password => "password", :password_confirmation => "password")
