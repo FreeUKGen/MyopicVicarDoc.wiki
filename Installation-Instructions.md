@@ -45,4 +45,6 @@ Run the rails console
 
     rails c
 
-3. AdminUser.create(:email => "admin@example.com", :password => "password", :password_confirmation => "password")
+Create the admin user:
+
+    AdminUser.create(:email => "admin@example.com", :password => "password", :password_confirmation => "password")
