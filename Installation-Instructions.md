@@ -18,6 +18,7 @@ Add a .rvmrc
     cd MyopicVicar
     echo "rvm use 1.9.3@mv" > .rvmrc
     cd .
+    Using /home/diego/.rvm/gems/ruby-1.9.3-p194 with gemset mv
 
 Install the application dependencies
 
