@@ -29,11 +29,11 @@ Ensure that mongod is running, if not, create a "data" directory outside of the 
 
 Run the migrations:
 
-    bundle exec rake db:migrate
+    rake db:migrate
 
 Start the app with:
 
-    bundle exec rails server
+    rails server
 
 Create admin user for MV:
 
