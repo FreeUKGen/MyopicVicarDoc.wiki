@@ -52,4 +52,4 @@ Create the admin user:
 
 ### Pull images from Amazon S3
 
-TODO.
+Run `fog` and copy the output to `~/.fog`. Set the `:aws_access_key_id:` and `:aws_secret_access_key:` to its right values and you should be good to go.
