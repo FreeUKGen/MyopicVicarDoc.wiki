@@ -34,7 +34,7 @@ Run the migrations:
 
 Start the app with:
 
-    $ rails server
+    $ rails s
 
 ### Create admin user for MyopicVicar
 
