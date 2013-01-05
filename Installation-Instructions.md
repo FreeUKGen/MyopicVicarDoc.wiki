@@ -48,9 +48,7 @@ Run the rails console
 
 Create the admin user:
 
-```ruby
-AdminUser.create(:email => "admin@example.com", :password => "password", :password_confirmation => "password")
-```
+    AdminUser.create(:email => "admin@example.com", :password => "password", :password_confirmation => "password")
 
 ### Pull images from Amazon S3
 
