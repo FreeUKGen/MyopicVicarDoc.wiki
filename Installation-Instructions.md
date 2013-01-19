@@ -49,3 +49,7 @@ Run the rails console
 Create the admin user:
 
     AdminUser.create(:email => "admin@example.com", :password => "password", :password_confirmation => "password")
+
+### Pull images from Amazon S3
+
+Run `fog` and copy the output to `~/.fog`. Set the `:aws_access_key_id:` and `:aws_secret_access_key:` to its right values and you should be good to go.
