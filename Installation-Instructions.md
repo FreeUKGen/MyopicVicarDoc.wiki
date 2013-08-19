@@ -29,11 +29,7 @@ Start the app with:
 
 ### Create admin user for MyopicVicar
 
-cd into MyopicVicar git repo
-
-    $ cd MyopicVicar/
-
-Run the rails console
+cd into MyopicVicar git repo and run the rails console
 
     $ rails c
 
