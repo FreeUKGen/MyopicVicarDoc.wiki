@@ -1,24 +1,15 @@
-Install RVM, follow the instructions here: https://rvm.io/
+Install chruby and ruby-install, see here for instructions:
 
-Once you have RVM installed, install Ruby 1.9.3
+https://github.com/postmodern/chruby#readme
+https://github.com/postmodern/ruby-install#readme
 
-    $ rvm install 1.9.3
+Once you have both installed, install Ruby 2.0.
 
-Create a new gemset for the application.
-
-    $ rvm 1.9.3
-    $ rvm gemset create mv
+    $ ruby-install ruby 2.0.0
 
 Clone the repository.
 
     $ git clone https://github.com/FreeUKGen/MyopicVicar.git
-
-cd into the app and add a .rvmrc
-
-    $ cd MyopicVicar
-    $ echo "rvm use 1.9.3@mv" > .rvmrc
-    $ cd .
-    Using /home/diego/.rvm/gems/ruby-1.9.3-p194 with gemset mv
 
 Install the application dependencies
 
