@@ -1,7 +1,7 @@
 Install `chruby` and `ruby-install`, see here for instructions:
 
-https://github.com/postmodern/chruby#readme
-https://github.com/postmodern/ruby-install#readme
+* https://github.com/postmodern/chruby#readme
+* https://github.com/postmodern/ruby-install#readme
 
 Once you have both installed, install Ruby 2.0.
 
