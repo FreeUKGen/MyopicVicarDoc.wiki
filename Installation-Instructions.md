@@ -1,4 +1,4 @@
-Install chruby and ruby-install, see here for instructions:
+Install `chruby` and `ruby-install`, see here for instructions:
 
 https://github.com/postmodern/chruby#readme
 https://github.com/postmodern/ruby-install#readme
