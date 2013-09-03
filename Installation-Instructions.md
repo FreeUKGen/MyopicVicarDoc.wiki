@@ -15,7 +15,7 @@ Install the application dependencies
 
     $ bundle install
 
-Ensure that mongod is running; if not, create a "data" directory outside of the MyopicVicar git repo, cd into it and start mongod with:
+Ensure that mongod is running; if not, create a "data" directory outside of the MyopicVicar git repo, `cd` into it and start mongod with:
 
     $ mongod --dbpath .
 
