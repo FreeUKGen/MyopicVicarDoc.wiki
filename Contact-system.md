@@ -1,1 +1,1 @@
-This page explains our Contact system
+The contact system in MyopicVicar allows researchers to get in touch with the project team using the Contact Us form. The researchers can reach out to the team for Data Questions, Website Problems, Volunteering Questions, Genealogical Questions, Enhancement Suggestions or for General Comments.
