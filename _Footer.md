@@ -12,6 +12,6 @@
   </div>
   
   <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd;">
-    <p>© 2024 FreeUKGen. Licensed under <a href="LICENSE">Apache License 2.0</a></p>
+    <p>© 2025 FreeUKGen. Licensed under <a href="LICENSE">Apache License 2.0</a></p>
   </div>
 </div>
