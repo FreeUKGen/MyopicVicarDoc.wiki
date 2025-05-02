@@ -25,19 +25,21 @@ graph TD;
     E-->L[Save contact]
     L-->M[Send Acknowledgement email to user]
 ```
-## Methods
-### Controller Methods
-List of Controller Methods:
-1. archive
-2. contact_reply_messages
-3. convert_to_issue
-4. create
-5. destroy
-6. edit
-7. force_destroy
-8. index
-9. keep
-10. list_archived
+<div>
+  <h2>Methods</h2>
+  <h3>Controller Methods</h3>
+  <p>List of Controller Methods:</p>
+  1. archive
+  2. report_error
+  3. convert_to_issue
+  4. create
+  5. destroy
+  6. edit
+  7. force_destroy
+  8. index
+  9. keep
+  10. list_archived
+</div>
 
 ### Controller Methods explanation
 <details>
