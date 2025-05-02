@@ -8,6 +8,7 @@ The Contact system in MyopicVicar allows researchers to get in touch with the pr
 |----------|------|
 |URL|[https://www.freereg.org.uk/contacts/new](https://www.freereg.org.uk/contacts/new)|
 |Controller|ContactsController|
+|Helper|ContactsHelper|
 |Models| Contact, Message|
 |Mailer| UserMailer|
 |Database| MongoDB|
