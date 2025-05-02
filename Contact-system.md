@@ -25,7 +25,6 @@ graph TD;
     E-->L[Save contact]
     L-->M[Send Acknowledgement email to user]
 ```
-<div>
   <h2>Methods</h2>
   <h3>Controller Methods</h3>
   <p>List of Controller Methods:</p>
@@ -39,7 +38,6 @@ graph TD;
   8. index
   9. keep
   10. list_archived
-</div>
 
 ### Controller Methods explanation
 <h4>archive</h4>
