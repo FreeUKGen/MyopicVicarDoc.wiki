@@ -1,4 +1,4 @@
-The Contact system in MyopicVicar allows researchers to get in touch with the project team using the "Contact Us" form. The researchers can reach out to the team for Data Questions, Website Problems, Volunteering Questions, Genealogical Questions, Enhancement Suggestions or for General Comments.
+The Contact system in MyopicVicar allows researchers to get in touch with the project team using the "Contact Us" form. The researchers can contact the team for Data Questions, Website Problems, Volunteering Questions, Genealogical Questions, Enhancement Suggestions or for General Comments.
 ## Table of Contents
 1. General Information
 2. Flowchart
@@ -55,9 +55,17 @@ List of Controller Methods:
 * show
 * unkeep
 * update
-### Controller Method explanation
+### Controller Methods explanation
 <details>
-  <summary>Details of "**archive**" method</summary>
+  <summary>archive</summary>
 The `archive` method is a management action that marks a contact as archived.
 This method is common to FreeREG and FreeCEN. 4
+</details>
+<details>
+  <summary>report_error</summary>
+  The report_error method is a controller action that handles data problem reports from users in FreeREG and FreeCEN.
+  <h3>Steps<h3>
+  1. Creates a new contact
+  2. Collects information about the record.
+  3. Pre-fill the contact form with the detail. 
 </details>
