@@ -25,34 +25,16 @@ graph TD;
     E-->L[Save contact]
     L-->M[Send Acknowledgement email to user]
 ```
-  <h2>Methods</h2>
-  <h3>Controller Methods</h3>
-  <p>List of Controller Methods:</p>
-  1. archive
-  2. report_error
-  3. convert_to_issue
-  4. create
-  5. destroy
-  6. edit
-  7. force_destroy
-  8. index
-  9. keep
-  10. list_archived
-
-### Controller Methods explanation
+## Methods
+### Controller Methods
 <h4>archive</h4>
 <details>
   <summary>Details</summary>
-The <code>archive</code> method is a management action that marks a contact as archived.
-This method is common to FreeREG and FreeCEN. 4
+  The <code>archive</code> method is a management action that marks a contact as archived.
+  This method is common to FreeREG and FreeCEN. <a href="https://github.com/FreeUKGen/MyopicVicar/wiki/Contacts-Controller-Action:-archive">Further Details</a>
 </details>
 <h4>report_error</h4>
 <details>
-  <p>The <code>report_error</code> method is a controller action that handles data problem reports from users in FreeREG and FreeCEN.</p>
   <summary>Details</summary>
-    
-  <h5>Steps</h5>
-  1. Creates a new contact
-  2. Collects information about the record.
-  3. Pre-fill the contact form with the details. 
+  <p>The <code>report_error</code> method is a controller action that handles data problem reports from users in FreeREG and FreeCEN.</p>
 </details>
