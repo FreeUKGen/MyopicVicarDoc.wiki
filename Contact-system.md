@@ -42,13 +42,15 @@ graph TD;
 </div>
 
 ### Controller Methods explanation
+<h4>archive</h4>
 <details>
-  <summary>archive</summary>
+  <summary>Details</summary>
 The `archive` method is a management action that marks a contact as archived.
 This method is common to FreeREG and FreeCEN. 4
 </details>
+<h4>report_error</h4>
 <details>
-  <summary>report_error</summary>
+  <summary>Details</summary>
   The report_error method is a controller action that handles data problem reports from users in FreeREG and FreeCEN.
   <h3>Steps</h3>
   1. Creates a new contact
