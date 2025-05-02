@@ -57,6 +57,7 @@ List of Controller Methods:
 * update
 ### Controller Method explanation
 <details>
-  <summary>Details of "archive" method</summary>
-The archive method is responsible for marking the Contact as archived
+  <summary>Details of "**archive**" method</summary>
+The `archive` method is a management action that marks a contact as archived.
+This method is common to FreeREG and FreeCEN. 4
 </details>
