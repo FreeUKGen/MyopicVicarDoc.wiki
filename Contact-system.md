@@ -28,34 +28,17 @@ graph TD;
 ## Methods
 ### Controller Methods
 List of Controller Methods:
-* archive
-* contact_reply_messages
-* convert_to_issue
-* create
-* destroy
-* edit
-* force_destroy
-* index
-* keep
-* list_archived
-* list_by_date
-* list_by_most_recent
-* list_by_name
-* list_by_type
-* new
-* report_error
-* restore
-* reply_contact
-* return_after_archive
-* return_after_keep
-* return_after_restore
-* return_after_unkeep
-* select_by_identifier
-* set_nil_session_parameters
-* set_session_parameters_for_record
-* show
-* unkeep
-* update
+1. archive
+2. contact_reply_messages
+3. convert_to_issue
+4. create
+5. destroy
+6. edit
+7. force_destroy
+8. index
+9. keep
+10. list_archived
+
 ### Controller Methods explanation
 <details>
   <summary>archive</summary>
