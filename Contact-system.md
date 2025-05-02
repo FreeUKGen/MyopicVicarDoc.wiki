@@ -64,8 +64,8 @@ This method is common to FreeREG and FreeCEN. 4
 <details>
   <summary>report_error</summary>
   The report_error method is a controller action that handles data problem reports from users in FreeREG and FreeCEN.
-  <h3>Steps<h3>
+  <h3>Steps</h3>
   1. Creates a new contact
   2. Collects information about the record.
-  3. Pre-fill the contact form with the detail. 
+  3. Pre-fill the contact form with the details. 
 </details>
