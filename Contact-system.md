@@ -29,8 +29,8 @@ graph TD;
   <h2>Methods</h2>
   <h3>Controller Methods</h3>
   <p>List of Controller Methods:</p>
-  1. archive
-  2. report_error
+  1. [https://github.com/FreeUKGen/MyopicVicar/wiki/Contact-system#archive](archive)
+  2. [https://github.com/FreeUKGen/MyopicVicar/wiki/Contact-system#report_error](report_error)
   3. convert_to_issue
   4. create
   5. destroy
