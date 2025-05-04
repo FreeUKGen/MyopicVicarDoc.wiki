@@ -1,4 +1,4 @@
-The Contact system in MyopicVicar allows researchers to get in touch with the project team using the "Contact Us" form. The researchers can contact the team for Data Questions, Website Problems, Volunteering Questions, Genealogical Questions, Enhancement Suggestions or for General Comments.
+This page documents the Contact system’s Model-View-Controller (MVC) structure in the FreeUKGen application. The Contact system allows researchers to contact the project team using the "Contact Us" form. Researchers can contact the team for Data Questions, Website Problems, Volunteering Questions, Genealogical Questions, Enhancement Suggestions, or General Comments.
 ## Table of Contents
 1. General Information
 2. Flowchart
@@ -25,16 +25,45 @@ graph TD;
     E-->L[Save contact]
     L-->M[Send Acknowledgement email to user]
 ```
-## Methods
-### Controller Methods
-<h4>archive</h4>
-<details>
-  <summary>Details</summary>
-  The <code>archive</code> method is a management action that marks a contact as archived.
-  This method is common to FreeREG and FreeCEN. <a href="https://github.com/FreeUKGen/MyopicVicar/wiki/Contacts-Controller-Action:-archive">Further Details</a>
-</details>
-<h4>report_error</h4>
-<details>
-  <summary>Details</summary>
-  <p>The <code>report_error</code> method is a controller action that handles data problem reports from users in FreeREG and FreeCEN.</p>
-</details>
+## Model
+The Contact Model represents a user-submitted message or report.
+### Attributes
+|Field|Type|Default|Explanation
+|----------|------|----|---|
+|:body|String||Content of the contact|
+|:contact_time|DateTime||time of Contact|
+|:name|String||Name of user
+|:email_address|String||Email address of the user|
+|:county|String|||
+|:session_id|String|||
+|:problem_page_url|String|||
+|:previous_page_url|String|||
+|:contact_type|String|||
+|:github_issue_url|String||
+|:github_comment_url|String||
+|:github_number|String||
+|:session_data|Hash||
+|:screenshot|String||
+|:record_id|String||
+|:entry_id|String||
+|:line_id|String||
+|:contact_name|String|nil |
+|:query|String||
+|:selected_county|String # user-selected county to contact in FC2||
+|:fc_individual_id|String||
+|:identifier|String||
+|:screenshot_location|String||
+|:census_year|String||
+|:data_county|String||
+|:place|String||
+|:civil_parish|String||
+|:piece|String||
+|:enumeration_district|String||
+|:folio|String||
+|:page|String||
+|:house_number|String||
+|:house_or_street_name|String||
+|:contact_action_sent_to_userid|String|nil|
+|:copies_of_contact_action_sent_to_userids|Array|[]|
+|:archived|Boolean| false|
+|:keep|Boolean| false|
