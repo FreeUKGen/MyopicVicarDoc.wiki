@@ -38,6 +38,41 @@ This domain covers how the public and logged-in users get in touch with the site
 
 The general "Contact Us" form — public, no login required (`skip_before_action :require_login`). Used for data problems on a specific record, general questions, volunteering enquiries, website problems, etc., and (FreeCEN only) gazetteer place enquiries.
 
+### How it works
+
+```mermaid
+flowchart TD
+    A[Public visitor submits Contact form] --> B{contact_name field filled in?}
+    B -- "yes: bot hit the honeypot" --> Z[Silently dropped - spam trap]
+    B -- "no: real submission" --> C[Set previous_page_url, session_data]
+    C --> D{Valid?<br/>name, email_address, body present<br/>FreeCEN: selected_county required for<br/>Data/Volunteering Question}
+    D -- no --> E["flash: 'There was a problem with<br/>your submission please review'"]
+    E --> F{contact_type == 'Data Problem'?}
+    F -- yes --> G[Redirect back to previous_page_url]
+    F -- no --> H[Re-render new form with errors]
+    D -- yes --> I[Save Contact]
+    I --> J["flash: 'Thank you for contacting us!'"]
+    J --> K[communicate_initial_contact]
+    K --> L[acknowledge_communication:<br/>email the submitter]
+    K --> M[contact_action_communication]
+    M --> N[action_recipient_userid:<br/>role looked up from contact_type,<br/>e.g. Data Problem to county coordinator,<br/>Volunteering Question to volunteer_coordinator]
+    N --> O{Coordinator found?}
+    O -- no --> P[obtain_manager fallback:<br/>contacts_coordinator to REGManager to<br/>any system_administrator]
+    O -- yes --> Q[UserMailer.contact_action_request<br/>to coordinator + cc copies]
+    P --> Q
+    J --> R[Redirect to search results]
+
+    Q --> S[Coordinator opens the contact: #show]
+    S --> T[reply_contact / forward_contact]
+    T --> U[MessagesController#create<br/>dispatched by submit button label]
+    U --> V[New Message saved<br/>nature: 'contact', source_contact_id set]
+    V --> W[UserMailer delivers the reply/forward]
+    S --> X[archive / restore / keep / unkeep]
+    X --> Y[Cascades to every reply Message<br/>up to 12 levels deep - see Known technical debt]
+    S --> AA[convert_to_issue]
+    AA --> AB[Octokit creates a GitHub issue;<br/>github_issue_url stored, further<br/>in-app editing disabled]
+```
+
 **Key fields:**
 - Content: `body`, `name`, `email_address`, `contact_type` (drives routing — see below), `contact_name` (spam honeypot, must stay blank)
 - Record context (when contacting about a specific search result): `record_id`, `entry_id`, `line_id`, `county`
