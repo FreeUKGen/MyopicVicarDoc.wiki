@@ -1,24 +1,5 @@
-# Developer Wiki
+# Contact System
 
-## Contact System
+This page has been superseded. Developer documentation for the Contact system (and the related Feedback, Message, DonateCtaFeedback, and ReminderToDonate resources) now lives on one combined page:
 
-Developer-focused documentation for the Contact system in `FreeUKGen/MyopicVicar`.
-
-### Pages
-
-- [[Contact-System-Overview-(Developer)]]
-- [[Contact-Routing-(Developer)]]
-- [[Contact-Reply-and-Lifecycle-(Developer)]]
-- [[Contact-GitHub-Integration-(Developer)]]
-
-### Best starting point
-
-If you want the system at a glance, start here:
-
-- [[Contact-System-Overview-(Developer)]]
-
-That page includes:
-- end-to-end flowchart
-- routing flowchart
-- key source file map
-- debugging hotspots
+- [[Communication-and-Engagement]]
