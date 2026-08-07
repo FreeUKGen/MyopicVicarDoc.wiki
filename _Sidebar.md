@@ -1,4 +1,5 @@
 * [**Home**](https://github.com/FreeUKGen/MyopicVicar/wiki/Home)
+* [**Development Setup**](https://github.com/FreeUKGen/MyopicVicar/wiki/Development-Setup)
 * [**Communication & Engagement**](https://github.com/FreeUKGen/MyopicVicar/wiki/Communication-and-Engagement)
   * [Contact System](https://github.com/FreeUKGen/MyopicVicar/wiki/Contact-System)
   * [Feedback System](https://github.com/FreeUKGen/MyopicVicar/wiki/Feedback-System)

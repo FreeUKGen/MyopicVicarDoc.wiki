@@ -1,6 +1,22 @@
-Myopicvicar is an open-source Ruby on Rails application developed by Free UK Genealogy, providing free access to genealogical records such as Parish Registers and Census records.
+MyopicVicar is an open-source Ruby on Rails application developed by [Free UK Genealogy](https://www.freeukgenealogy.org.uk/) that provides free access to UK genealogical records. Volunteers transcribe scanned source images (parish registers, census returns) into searchable records; coordinators manage that transcription pipeline; researchers search the results.
+
+## One codebase, three sites
+
+The same codebase runs three separate public sites, switched by a `template_set` config value (`config/freeukgen_application.yml`):
+
+- **FreeREG** (`freereg`) — parish register transcriptions. The most actively developed skin, and the default scope for this wiki unless a page says otherwise.
+- **FreeCEN** (`freecen`) — census transcriptions. A near-separate sub-app sharing infrastructure (accounts, syndicates, csvfile upload) with FreeREG.
+- **FreeBMD2** (`freebmd`) — birth/marriage/death records; the smallest and least-developed of the three in this codebase.
+
+Stack: **Rails 6.1** + **Mongoid/MongoDB** as the primary datastore, with an optional legacy **MySQL/Refinery** CMS path that most development can ignore entirely. See [[Development-Setup]] for why `config/database.yml` still has to exist even though nothing uses it.
+
+## Getting started
+
+- [[Development-Setup]] — environment setup, tiered onboarding (code-only vs. full local data), troubleshooting, git workflow
 
 ## Developer Documentation
 
 - [[Communication-and-Engagement]] — Contact, Feedback, Message, DonateCtaFeedback, ReminderToDonate
 - [[Transcriber-and-Coordinator-Workflow]] — Assignment, Image Server, Csvfile, Syndicate, UseridDetail, Favorite Actions, Coordinator Admin Tools
+
+Everything else — FreeREG core records, FreeCEN, search, data quality/corrections, legacy transreg migration, CMS/system — isn't written up yet.
