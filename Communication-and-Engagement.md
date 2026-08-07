@@ -15,30 +15,30 @@ This domain covers how the public and logged-in users get in touch with the site
 
 ## Architecture at a glance
 
-```
- Public visitor                 Logged-in user
-      │                               │
-      ▼                               ▼
-  Contact (contacts#create)      Feedback (feedbacks#create)
-      │                               │
-      │  routed by contact_type/role  │  routed by feedback_type/role
-      ▼                               ▼
-      UseridDetail (coordinator lookup, with fallback chain)
-      │                               │
-      ▼                               ▼
-  UserMailer.contact_action_request   UserMailer (feedback equivalent)
-      │                               │
-      └───────────────┬───────────────┘
-                       ▼
-              Coordinator replies via Message
-        (nature: 'contact' / 'feedback', source_*_id set)
-                       │
-                       ▼
-              Message can itself be replied to
-           (source_message_id — self-referential thread)
+```mermaid
+flowchart TD
+    A[Public visitor] --> C[Contact: contacts#create]
+    B[Logged-in user] --> F[Feedback: feedbacks#create]
+
+    C --> C1[Routed by contact_type / role]
+    F --> F1[Routed by feedback_type / role]
+
+    C1 --> U[UseridDetail coordinator lookup<br/>with fallback chain]
+    F1 --> U
+
+    U --> C2[UserMailer.contact_action_request]
+    U --> F2[UserMailer feedback equivalent]
+
+    C2 --> M[Coordinator replies via Message<br/>nature: 'contact' / 'feedback'<br/>source_*_id set]
+    F2 --> M
+
+    M --> M2[Message can itself be replied to<br/>source_message_id - self-referential thread]
+
+    D[Public visitor] --> DCF[DonateCtaFeedback: write-once,<br/>emails and stops, no Message thread]
+    R[Public visitor] --> RTD[ReminderToDonate: write-once,<br/>emails and stops, no Message thread]
 ```
 
-`DonateCtaFeedback` and `ReminderToDonate` sit outside this diagram entirely: they're standalone forms that just email someone and stop. No `Message` thread, no archive/keep, no coordinator routing table.
+`DonateCtaFeedback` and `ReminderToDonate` sit outside the main reply chain: they're standalone forms that just email someone and stop. No `Message` thread, no archive/keep, no coordinator routing table.
 
 ## Known technical debt (cross-cutting)
 
