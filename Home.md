@@ -8,11 +8,12 @@ The same codebase runs three separate public sites, switched by a `template_set`
 - **FreeCEN** (`freecen`) — census transcriptions. A near-separate sub-app sharing infrastructure (accounts, syndicates, csvfile upload) with FreeREG.
 - **FreeBMD2** (`freebmd`) — birth/marriage/death records; the smallest and least-developed of the three in this codebase.
 
-Stack: **Rails 6.1** + **Mongoid/MongoDB** as the primary datastore, with an optional legacy **MySQL/Refinery** CMS path that most development can ignore entirely. See [[Development-Setup]] for why `config/database.yml` still has to exist even though nothing uses it.
+Stack: **Rails 6.1** + **Mongoid/MongoDB** as the primary datastore, with an optional legacy **MySQL/Refinery** CMS path that most development can ignore entirely. See [[Architecture]] for how the skin switch actually works under the hood, and [[Development-Setup]] for why `config/database.yml` still has to exist even though nothing uses it.
 
 ## Getting started
 
 - [[Development-Setup]] — environment setup, tiered onboarding (code-only vs. full local data), troubleshooting, git workflow
+- [[Architecture]] — stack details, how the multi-skin system actually works under the hood, domain glossary
 
 ## Developer Documentation
 
