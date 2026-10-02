@@ -57,7 +57,7 @@ A member can hold one `person_role` plus any number of `secondary_role`s. Member
 
 `get_user` returns the current member's `UseridDetail`. `get_user_info_from_userid` additionally loads `@user`, `@manager`, `@roles` (menu for `session[:role]`) and favourites. Most coordinator actions start with it.
 
-**Public pages** (search, Database Contents, registration, contact and feedback forms) opt out per controller with `skip_before_action :require_login`. When adding a controller, it requires login unless you explicitly skip it. `/open` requires login. See [[Open-Data]].
+**Public pages** (search, Database Contents, registration, contact and feedback forms) opt out per controller with `skip_before_action :require_login`. When adding a controller, it requires login unless you explicitly skip it. `/open` requires login.
 
 ## Logging out and password reset
 

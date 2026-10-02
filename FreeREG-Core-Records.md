@@ -18,7 +18,6 @@ The upstream half of the story (who is allowed to transcribe, how images are all
 - [[FreeREG-Operations-and-Rake-Tasks]]: the rake tasks and file-based queues that keep all of the above running
 - [[Emendation-System]]: forename abbreviation rules (`Wm` → `William`) and how to re-apply them
 - [[County-Management]]: `County` records, county coordinators, and the county dashboard
-- [[Open-Data]]: the browse-by-surname `/open` section (currently dormant)
 
 Shared infrastructure that FreeREG depends on:
 

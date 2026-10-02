@@ -26,7 +26,6 @@
   * [Operations & Rake Tasks](https://github.com/FreeUKGen/MyopicVicar/wiki/FreeREG-Operations-and-Rake-Tasks)
   * [Emendation System](https://github.com/FreeUKGen/MyopicVicar/wiki/Emendation-System)
   * [County Management](https://github.com/FreeUKGen/MyopicVicar/wiki/County-Management)
-  * [Open Data](https://github.com/FreeUKGen/MyopicVicar/wiki/Open-Data)
 * [**Shared Infrastructure**](https://github.com/FreeUKGen/MyopicVicar/wiki/Project-Configuration)
   * [Authentication System](https://github.com/FreeUKGen/MyopicVicar/wiki/Authentication-System)
   * [Error Management](https://github.com/FreeUKGen/MyopicVicar/wiki/Error-Management)

@@ -59,4 +59,4 @@ If a contents page shows the wrong count or date range, the counters are stale: 
 
 ## Open Data (`/open`)
 
-A browse-by-surname section (`/open` → county → place → surname → records), built for search-engine crawling and backed by `OpenCounty`/`OpenNamesPerPlace` documents precomputed by `rake myopic_vicar:rebuild_open`. On `master` it requires login and nothing links to it. See [[Open-Data]].
+A browse-by-surname section (`/open` → county → place → surname → records), built for search-engine crawling and backed by `OpenCounty`/`OpenNamesPerPlace` documents precomputed by `rake myopic_vicar:rebuild_open`. On `master` it requires login and nothing links to it.
