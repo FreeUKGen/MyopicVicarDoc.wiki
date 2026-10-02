@@ -48,6 +48,8 @@ Before allowing a replace, `Csvfile#setup_batch_on_replace` checks, in order: th
 2. Rejects if the file is too small (`< 100` bytes) or a batch with the same name is already `waiting_to_be_processed`.
 3. For FreeREG (`MyopicVicar::Application.config.template_set == 'freereg'`): estimates processing time (`size * 0.001`); trainees always get a synchronous-feeling `rake build:freereg_new_update[...]` kicked off via `Kernel.spawn` with an "individual" check; files under the size/time threshold (`PROCESSING_TIME_THRESHOLD = 1000`) get queued (`waiting_to_be_processed: true`) and a background rake spawned; files over threshold are rejected and emailed to the data manager instead of processed. (The same method also has a `freecen` branch for the FreeCEN skin, not relevant here.)
 
+What the spawned rake then does with the file is documented in [[CSV-Processing-Pipeline]].
+
 **Important**: `Kernel.spawn` is fire-and-forget — the HTTP response returns immediately with a "your file is being processed, you'll get an email" message. There is no way to learn the real outcome (parsed OK? how many records? any errors?) from this response — that only shows up later on `Freereg1CsvFile#processed`/`error`, or via the emailed notification.
 
 ## Routes

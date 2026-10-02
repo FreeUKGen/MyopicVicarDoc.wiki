@@ -72,9 +72,9 @@ Once set, `template_set` fans out through the app via three different mechanisms
 
 ## Domain glossary
 
-A brief map of FreeREG's core vocabulary. The full breakdown of these models — fields, relationships, controllers — is a separate wiki domain, not yet written.
+A brief map of FreeREG's core vocabulary. The full breakdown of these models — fields, relationships, controllers — is in [[FreeREG-Core-Records]].
 
-- **Register** — a specific parish record book (e.g. baptisms 1813–1850 for one church) that gets transcribed.
+- **Register** — a specific parish record book (e.g. baptisms 1813–1850 for one church) that gets transcribed. See [[Gazetteer-Place-Church-Register]].
 
 - **Church** — belongs to a **Place**; owns the **Registers** transcribed from it.
 

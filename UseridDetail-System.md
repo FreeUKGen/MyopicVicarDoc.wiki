@@ -4,7 +4,7 @@ _Part of Transcriber & Coordinator Workflow._
 
 **Model:** `app/models/userid_detail.rb` · **Controller:** `app/controllers/userid_details_controller.rb`
 
-The single account/profile/role model for every human actor in the app — researchers, trainees, transcribers, and every flavor of coordinator/admin, across both FreeREG and FreeCEN. It's Mongoid, not Devise directly — it's mirrored into a parallel Refinery `User` record for actual login (`save_to_refinery`/`update_refinery`), with callbacks trying to keep the two in sync. This is the biggest, most heavily-used model in this domain; if you're new to the codebase, start here.
+The single account/profile/role model for every human actor in the app — researchers, trainees, transcribers, and every flavor of coordinator/admin, across both FreeREG and FreeCEN. It's Mongoid, not Devise directly — it's mirrored into a parallel Devise `User` record for actual login (`save_to_refinery`/`update_refinery` — the "refinery" names are historical), with callbacks trying to keep the two in sync. See [[Authentication-System]]. This is the biggest, most heavily-used model in this domain; if you're new to the codebase, start here.
 
 ## Role system
 

@@ -19,5 +19,10 @@ Stack: **Rails 6.1** + **Mongoid/MongoDB** as the primary datastore, with an opt
 
 - [[Communication-and-Engagement]] — Contact, Feedback, Message, DonateCtaFeedback, ReminderToDonate
 - [[Transcriber-and-Coordinator-Workflow]] — Assignment, Image Server, Csvfile, Syndicate, UseridDetail, Favorite Actions, Coordinator Admin Tools
+- [[FreeREG-Core-Records]] — the gazetteer (Place/Church/Register), batches and entries, CSV processing, search indexing and querying, embargoes and gaps, emendation, county management, content statistics, Open Data, operations
 
-Everything else — FreeREG core records, FreeCEN, search, data quality/corrections, legacy transreg migration, CMS/system — isn't written up yet.
+Shared infrastructure:
+
+- [[Authentication-System]] · [[Error-Management]] · [[Project-Configuration]]
+
+Everything else — FreeCEN, FreeBMD2, legacy transreg migration, CMS/system — isn't written up yet.
