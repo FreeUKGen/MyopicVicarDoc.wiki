@@ -3,7 +3,7 @@
 Ported from [`doc/DEVELOPMENT_SETUP.md`](https://github.com/FreeUKGen/MyopicVicar/blob/master/doc/DEVELOPMENT_SETUP.md) in the main repo — that file is the source of truth; if the two drift, trust the repo copy and update this page to match.
 
 This guide replaces the archived PDF *Installing FreeREG on your development facility*.
-It reflects the current stack: **Rails 6.1**, **Mongoid/MongoDB**, and **optional** legacy MySQL/Refinery.
+It reflects the current stack: **Ruby 3.3**, **Rails 7.2**, **Mongoid 8.1 / MongoDB**, and **optional** legacy MySQL/Refinery.
 
 ## Two tiers
 
@@ -27,9 +27,9 @@ Most developers can work in **Tier A** and verify on **https://test.freereg.org.
 
 | Component | Version / notes |
 |-----------|-----------------|
-| **Ruby** | **2.7.8** (see `.ruby-version`). Use [rbenv](https://github.com/rbenv/rbenv) or [rvm](https://rvm.io/). |
-| **Bundler** | Latest compatible with Ruby 2.7 |
-| **MongoDB** | 4.4+ (local install or Docker). Server must be running for `rails s`. Download link: https://www.mongodb.com/try/download/community |
+| **Ruby** | **3.3** (production runs 3.3.10). Use [rbenv](https://github.com/rbenv/rbenv) or [rvm](https://rvm.io/). |
+| **Bundler** | Latest compatible with Ruby 3.3 |
+| **MongoDB** | Tested with **8.x** (local install or Docker). Server must be running for `rails s`. Download link: https://www.mongodb.com/try/download/community. See [Upgrading an existing MongoDB](#upgrading-an-existing-local-mongodb) before upgrading an older install. |
 | **Git** | Clone [MyopicVicar](https://github.com/FreeUKGen/MyopicVicar) and [osgb](https://github.com/FreeUKGen/osgb) (osgb is a Gemfile dependency). |
 | **MySQL** | Not needed — `bin/setup` handles the one placeholder file the app requires. See [MySQL / Refinery](#mysql--refinery-you-can-ignore-this-section) below. |
 | **Node.js** | Needed for `bin/setup` to precompile assets (`config.assets.compile` is off in development here, unlike a stock Rails app — see Troubleshooting). Only likely to be missing on some Linux setups. |
@@ -120,20 +120,27 @@ Obtain from your mentor / FreeUKGen **Files for Development** (Google Drive):
 
 ### Import reference collections
 
+The JSON files must sit **directly** in `tmp/` (e.g. `tmp/places.json`), not in a subfolder — the
+import script looks for `tmp/<collection>.json` and prints `SKIP` for anything it can't find.
+
 ```bash
-# Unzip collections/*.json into tmp/
+unzip -j ~/Downloads/collections.zip '*.json' -d tmp/   # -j drops any folder inside the zip
+ls tmp/*.json                                          # places.json, churches.json, ...
 bin/dev-import-collections tmp/
 ```
+
+No config changes are needed first: the script reads the database name from `config/mongoid.yml`
+(created by `bin/setup`).
 
 Imports (with `--drop` per collection): places, churches, counties, countries, denominations, registers, syndicates, userid_details, emendation_rules, emendation_types.
 
 Verify:
 
 ```bash
-mongo
-use myopic_vicar_development   # or your name from config/mongoid.yml
-db.places.countDocuments()
+mongosh myopic_vicar_development --eval 'db.places.countDocuments()'   # or your name from config/mongoid.yml
 ```
+
+(MongoDB 6.0+ no longer ships the old `mongo` shell — use `mongosh`.)
 
 ### Sample transcriptions (optional)
 
@@ -141,8 +148,13 @@ Put datafiles under `tmp/datafiles/testuser4/` from mentor's `datafiles.zip`
 
 ```bash
 mkdir -p tmp/datafiles/testuser4
-cp dev_setup/datafiles/*.csv tmp/datafiles/testuser4/
+unzip -j ~/Downloads/datafiles.zip -d tmp/datafiles/testuser4/
+# the loader only finds lower-case .csv (the match is case-sensitive on Linux/macOS)
+cd tmp/datafiles/testuser4 && for f in *.CSV; do mv "$f" "${f%.CSV}.csv"; done; cd -
 ```
+
+Each file's county, place and church must already exist in the imported reference data, or every
+line is rejected and no records are created.
 
 Then process them into the database in one step:
 
@@ -156,6 +168,10 @@ to create `freereg1_csv_entries` and `search_records`, and `foo:refresh_places_c
 `--with-content` to also rebuild `freereg_contents` via `freereg:calculate_freereg_content` —
 skipped by default since it can take 30-60+ minutes. These steps are slow and hardware-dependent;
 ask a mentor for a minimal county range of real data if you need more than the fixtures.
+
+Check it worked with `SearchRecord.count` in `rails c` (should be above 0). If it is 0, the reason
+is in the newest `log/update_freereg_messages_*.log` — the processor writes its errors there, not to
+the terminal.
 
 ### Search indexes (required for search to work)
 
@@ -212,9 +228,34 @@ Restart `rails s` after changing.
 | App crashes on boot (`rails s`/`rails runner`/`rails console`) with no clear Mongo error | `config/database.yml` missing — run `bin/setup` or copy `config/database.example.yml` |
 | Blank site / no places | Tier B imports not done |
 | Cannot log in locally | userid on test3 + `userid_details` imported; not the old Refinery `demo` user |
-| `filter_map` / Ruby errors | Use Ruby **2.7.8**, not 2.6 |
+| `filter_map` / Ruby errors | Use Ruby **3.3** |
+| `mongod` won't start, `status=62` | Data folder was written by an older MongoDB — see [Upgrading an existing local MongoDB](#upgrading-an-existing-local-mongodb) |
+| `bin/dev-load-csv-data` finds 0 files / `SearchRecord.count` is 0 | Rename `.CSV` files to `.csv`; read the newest `log/update_freereg_messages_*.log` (usually an unknown county, place or church) |
 | Pages load with no CSS/JS at all | `bin/setup` runs `assets:precompile` for you, but this app has `config.assets.compile = false` in development (no on-the-fly fallback like a stock Rails app), so if it failed - often for missing Node.js - install Node.js and rerun `bundle exec rake assets:precompile` |
 | Search fails: "hint provided does not correspond to an existing index" | Run `bin/dev-create-search-indexes` |
+
+---
+
+## Upgrading an existing local MongoDB
+
+MongoDB can only be upgraded **one major version at a time** (4.4 → 5.0 → 6.0 → 7.0 → 8.0). If a
+package upgrade jumps further (e.g. `apt upgrade` with a newer MongoDB repo added), `mongod` refuses
+to start with `status=62` because the data folder is in an older format.
+
+For a development machine the simplest fix is a fresh data folder, then re-run the Tier B imports:
+
+```bash
+sudo systemctl stop mongod
+sudo mv /var/lib/mongodb /var/lib/mongodb-old-backup      # or delete it if you don't need it
+sudo mkdir /var/lib/mongodb && sudo chown mongodb:mongodb /var/lib/mongodb
+sudo systemctl start mongod
+```
+
+Stop it happening again (Ubuntu):
+
+```bash
+sudo apt-mark hold mongodb-org mongodb-org-server mongodb-org-database mongodb-org-tools mongodb-org-mongos
+```
 
 ---
 
@@ -236,7 +277,7 @@ Open a PR on GitHub.
 
 | Required for all devs | Optional |
 |-----------------------|----------|
-| Ruby 2.7.8, bundle, MongoDB, MySQL | Refinery |
+| Ruby 3.3, bundle, MongoDB | Refinery / MySQL |
 | Config files from examples (`bin/setup` handles this, including the placeholder `database.yml` the app needs just to boot) | Full `users.zip` rebuild |
 | test registration + technical role | Production-sized data |
 | `bin/setup` | |

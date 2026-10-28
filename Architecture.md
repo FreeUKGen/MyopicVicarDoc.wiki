@@ -2,7 +2,7 @@
 
 ## Stack
 
-- **Rails 6.1** (`~> 6.1.7`), Ruby 2.7.8.
+- **Rails 7.2** (`~> 7.2.2`), Ruby 3.3, Mongoid 8.1.
 
 - **MongoDB via Mongoid** is the primary datastore for everything — registers, places, userid_details, csvfiles, search_records, etc.
 
