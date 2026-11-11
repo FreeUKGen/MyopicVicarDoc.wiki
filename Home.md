@@ -14,6 +14,7 @@ Stack: **Ruby 3.3** + **Rails 7.2** + **Mongoid 8.1/MongoDB** as the primary dat
 
 - [[Development-Setup]] — environment setup, tiered onboarding (code-only vs. full local data), troubleshooting, git workflow
 - [[Development-Setup-GitHub-Codespaces]] - For development using GitHub Codespaces
+- [[Development-Setup-Docker]] - For development using Docker
 - [[Architecture]] — stack details, how the multi-skin system actually works under the hood, domain glossary
 
 ## Developer Documentation
